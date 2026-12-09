@@ -15,11 +15,11 @@ Drupal is reachable only through an SSH tunnel to SDCC. Until STAR moves to Inve
 
 ## 1. Drupal through an SSH tunnel
 
-The tunnel opens a SOCKS proxy on `localhost:1088`. A [PAC file](https://www4.rcf.bnl.gov/~geurts/configs/star.pac) tells the browser to send only STAR and SDCC addresses through it.
+The tunnel opens a SOCKS proxy on `localhost:1088`. A [PAC file](https://star-juniors.github.io/star.pac) tells the browser to send only STAR and SDCC addresses through it.
 
 ```mermaid
 flowchart LR
-    B[Browser] -- "*.star.bnl.gov, *sdcc.bnl.gov" --> P["localhost:1088"]
+    B[Browser] -- "*.star.bnl.gov, *.sdcc.bnl.gov" --> P["localhost:1088"]
     B -- "other sites" --> I[Internet]
     P == ssh ==> G[cssh.sdcc.bnl.gov] --> D[drupal.star.bnl.gov]
 ```
@@ -55,10 +55,10 @@ Then run `ssh -N star-socks`.
 WSL: run the command inside [WSL](/software/wsl)
 ### Set up the browser
 
-PAC URL: [`https://www4.rcf.bnl.gov/~geurts/configs/star.pac`](https://www4.rcf.bnl.gov/~geurts/configs/star.pac)
+PAC URL: [`https://star-juniors.github.io/star.pac`](https://star-juniors.github.io/star.pac)
 
 {: .note }
-The PAC file- send `*.star.bnl.gov` and `*sdcc.bnl.gov` to `127.0.0.1:1088` and everything else `DIRECT`. The port must match the `-D 1088` of the tunnel.
+The PAC file sends `*.star.bnl.gov` and `*.sdcc.bnl.gov` to `127.0.0.1:1088` and everything else `DIRECT`. `chat.sdcc.bnl.gov` (Mattermost) stays `DIRECT`, because it does not load through the tunnel. The port must match the `-D 1088` of the tunnel.
 
 **Firefox:** Settings → Network Settings → Settings… → *Automatic proxy configuration URL* → paste the URL → Reload → OK ([Mozilla help](https://support.mozilla.org/kb/connection-settings-firefox)).
 
@@ -66,7 +66,7 @@ The PAC file- send `*.star.bnl.gov` and `*sdcc.bnl.gov` to `127.0.0.1:1088` and 
 **Safari** uses the macOS proxy:
 
 1. System Settings → Wi-Fi (or your network) → Details → Proxies.
-2. *Automatic proxy configuration*: on, URL `https://www4.rcf.bnl.gov/~geurts/configs/star.pac`.
+2. *Automatic proxy configuration*: on, URL `https://star-juniors.github.io/star.pac`.
 3. *SOCKS proxy*: off.
 4. OK, then restart Safari.
 
@@ -85,6 +85,7 @@ Then open <https://drupal.star.bnl.gov/STAR/>.
 | `Address already in use` | A tunnel is already open. |
 | `Permission denied (publickey)` | Your key is not registered at SDCC, see [SSH](/software/ssh/). |
 | Chrome ignores the proxy | Another Chrome with the same `--user-data-dir` is open. |
+| `chat.sdcc.bnl.gov` does not open while the tunnel runs | The browser still uses an old PAC file. Set the PAC URL above and reload it. |
 
 ## 2. Talks on Indico
 
