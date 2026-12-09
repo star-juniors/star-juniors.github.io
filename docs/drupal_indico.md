@@ -106,7 +106,10 @@ STAR events on [indico.bnl.gov](https://indico.bnl.gov) are visible only to STAR
 1. Check that your ORCID is in your [PhoneBook entry](https://phonebook.sdcc.bnl.gov/STAR/#/my-overview) (SDCC login).
 2. [Register with CoManage](https://docs.sdcc.bnl.gov/services/comanage/Register_for_SCDF_COmanage/). Use your BNL/SDCC account as the first identity if you have one. On first registration, wait for the approval email.
 3. [Add your ORCID](https://docs.sdcc.bnl.gov/services/comanage/Add_ORCID_to_COperson/) to the CoManage entry. It should then be listed under *Identifiers* on [your CoManage page](https://comanage.sdcc.bnl.gov/registry/co_petitions/start/coef:31).
-4. Log in to Indico with the **CILogon** button (*Federated Authentication* does not pass the ORCID), accept the account merge if asked, then log out.
+4. Log in to Indico with the **CILogon** button (*Federated Authentication* does not pass the ORCID) and choose *Brookhaven National Laboratory - SDCC.BNL.GOV* as identity provider. Accept the account merge if asked, then log out.
+
+   <img src="/img/indico/cilogon.webp" alt="CILogon identity provider: Brookhaven National Laboratory - SDCC.BNL.GOV" width="420">
+
 5. PhoneBook syncs to Indico every hour at 20 minutes past. After the next sync, log in again with CILogon in a private window and open the [test event](https://indico.bnl.gov/event/34407/). If it opens, you are done.
 
 #### Indico login problems
