@@ -55,6 +55,9 @@ Once your Phonebook entry is live, wire yourself into the collaboration:
    - [star-talks](https://lists.bnl.gov/sympa/subscribe/star-talks-l)
    - [star-juniors](https://lists.bnl.gov/sympa/subscribe/starjuniors-l/)
    - [Your physics working group](https://star-juniors.github.io/#mailing-lists)
+
+{: .note }
+There are two authenticator keys: one for Drupal, set up at the first Drupal login, and one for SDCC logins (Mattermost and other SDCC services). Both can be kept in Google Authenticator.
    
 ## Few words on structure of SDCC
 
