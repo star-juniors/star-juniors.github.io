@@ -101,18 +101,19 @@ flowchart LR
 
 ### Log in to Indico
 
-STAR events on [indico.bnl.gov](https://indico.bnl.gov) are visible only to STAR members. Access comes from the STAR PhoneBook, matched to your Indico account through ORCID.
+STAR events on [indico.bnl.gov](https://indico.bnl.gov) are visible only to STAR members. Access comes from the STAR PhoneBook, matched to your Indico account through ORCID ([Drupal instructions](https://drupal.star.bnl.gov/STAR/comp/sofi/web-access#CILOGON)).
 
-1. [Register with CoManage](https://docs.sdcc.bnl.gov/services/comanage/Register_for_SCDF_COmanage/). Use your BNL/SDCC account as the first identity if you have one.
-2. [Add your ORCID](https://docs.sdcc.bnl.gov/services/comanage/Add_ORCID_to_COperson/) to the CoManage entry.
-3. Log in to Indico with the **CILogon** button (*Federated Authentication* does not pass the ORCID), accept the account merge if asked, then log out.
-4. PhoneBook syncs to Indico every hour at 20 minutes past. After the next sync, log in again with CILogon in a private window and open the [test event](https://indico.bnl.gov/event/34407/). If it opens, you are done.
+1. Check that your ORCID is in your [PhoneBook entry](https://phonebook.sdcc.bnl.gov/STAR/#/my-overview) (SDCC login).
+2. [Register with CoManage](https://docs.sdcc.bnl.gov/services/comanage/Register_for_SCDF_COmanage/). Use your BNL/SDCC account as the first identity if you have one. On first registration, wait for the approval email.
+3. [Add your ORCID](https://docs.sdcc.bnl.gov/services/comanage/Add_ORCID_to_COperson/) to the CoManage entry. It should then be listed under *Identifiers* on [your CoManage page](https://comanage.sdcc.bnl.gov/registry/co_petitions/start/coef:31).
+4. Log in to Indico with the **CILogon** button (*Federated Authentication* does not pass the ORCID), accept the account merge if asked, then log out.
+5. PhoneBook syncs to Indico every hour at 20 minutes past. After the next sync, log in again with CILogon in a private window and open the [test event](https://indico.bnl.gov/event/34407/). If it opens, you are done.
 
 #### Indico login problems
 
 | Problem | Fix |
 |:--|:--|
-| `Access Denied` on the test event | Redo steps 3 and 4 in this order: CILogon login, wait for the next sync, log out and in again in a private window. |
+| `Access Denied` on the test event | Redo steps 4 and 5 in this order: CILogon login, wait for the next sync, log out and in again in a private window. |
 | Still `Access Denied` a few hours later | Your PhoneBook record has no ORCID, or its email differs from the one in Indico, or you have duplicate Indico accounts. Ask in the [Mattermost channel](https://chat.sdcc.bnl.gov/star/channels/indico--phonebook-integration). |
 | `The identifier "http://cilogon.org/..." is not registered` | You picked a different identity provider than the one you enrolled with, or the enrollment is not approved yet (about one business day). Use the provider you enrolled with and do not enroll again. |
 | `You do not have any current roles` | Enrollment is waiting for approval. Wait for the confirmation email. |

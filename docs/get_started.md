@@ -25,11 +25,13 @@ flowchart LR
     B --> C[3 - SDCC Account]
     C --> D[4 - Email SDCC and ORCID to Phonebook keeper]
     A -.-> D
-    D --> E[5 - Start Working]
+    D --> F[5 - CoManage for Indico]
+    F --> E[6 - Start Working]
     style A fill:#e1f5ff,stroke:#0277bd,stroke-width:2px
     style B fill:#e1f5ff,stroke:#0277bd,stroke-width:2px
     style C fill:#e1f5ff,stroke:#0277bd,stroke-width:2px
     style D fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style F fill:#e1f5ff,stroke:#0277bd,stroke-width:2px
     style E fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
 ```
 
@@ -40,13 +42,14 @@ flowchart LR
 | 2 | **BNL guest appointment** — sponsored by your home institution's BNL liaison or your STAR advisor. Required before the SDCC account | [BNL Guest Registration](https://www.bnl.gov/guv/) |
 | 3 | **SDCC account** — needed for Drupal login, computing, and disk quota | [SDCC new user](https://useraccount.sdcc.bnl.gov/new-user) |
 | 4 | **Email BOTH your SDCC username AND ORCID** to **Rachel** (current STAR Phonebook keeper) — see the prefilled template | <a href="mailto:irachel@bnl.gov?subject=STAR Phonebook entry - new member&body=Hi Rachel,%0D%0A%0D%0APlease add me to the STAR Phonebook:%0D%0A  Name: <YOUR NAME>%0D%0A  Institution: <YOUR INSTITUTION>%0D%0A  SDCC account: <YOUR SDCC USERNAME>%0D%0A  ORCID: <YOUR ORCID iD>%0D%0A%0D%0AThanks!">Send email to Rachel</a> &nbsp;·&nbsp; [Phone Book](https://www.star.bnl.gov/central/collaboration/phonebook.php) |
+| 5 | **CoManage with ORCID** — gives access to STAR events on Indico | [Indico login steps](/drupal-indico#log-in-to-indico) |
 
 ## Getting Set Up to Work
 
 Once your Phonebook entry is live, wire yourself into the collaboration:
 
 1. **Join Mattermost** — the [Software & Infrastructure channel](https://chat.sdcc.bnl.gov/star/channels/star-software-and-infrastructure) is the main place to ask technical questions.
-2. **Set up [Drupal](https://drupal.star.bnl.gov/STAR/comp/sofi/facility-access/drupal-access) 2FA** on first login. If it fails, ping [Dmitry Arkhipkin](https://chat.sdcc.bnl.gov/bnl/messages/@dmarkh) or [Jerome Lauret](https://chat.sdcc.bnl.gov/bnl/messages/@jeromel).
+2. **Set up [Drupal](https://drupal.star.bnl.gov/STAR/comp/sofi/facility-access/drupal-access) 2FA** on first login. Drupal opens only through an [SSH tunnel](/drupal-indico). If it fails, ping [Dmitry Arkhipkin](https://chat.sdcc.bnl.gov/bnl/messages/@dmarkh) or [Jerome Lauret](https://chat.sdcc.bnl.gov/bnl/messages/@jeromel).
 3. **Subscribe to mailing lists:**
    - [starmail](https://lists.bnl.gov/sympa/subscribe/starmail-l)
    - [star-talks](https://lists.bnl.gov/sympa/subscribe/star-talks-l)
