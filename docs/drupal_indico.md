@@ -15,11 +15,11 @@ Drupal is reachable only through an SSH tunnel to SDCC. Until STAR moves to Inve
 
 ## 1. Drupal through an SSH tunnel
 
-The tunnel opens a SOCKS proxy on `localhost:1088`. A [PAC file](https://star-juniors.github.io/star.pac) tells the browser to send only STAR and SDCC addresses through it.
+The tunnel opens a SOCKS proxy on `localhost:1088`. A [PAC file](https://star-juniors.github.io/star.pac) tells the browser to send only STAR addresses through it.
 
 ```mermaid
 flowchart LR
-    B[Browser] -- "*.star.bnl.gov, *.sdcc.bnl.gov" --> P["localhost:1088"]
+    B[Browser] -- "*.star.bnl.gov" --> P["localhost:1088"]
     B -- "other sites" --> I[Internet]
     P == ssh ==> G[cssh.sdcc.bnl.gov] --> D[drupal.star.bnl.gov]
 ```
@@ -58,7 +58,7 @@ WSL: run the command inside [WSL](/software/wsl)
 PAC URL: [`https://star-juniors.github.io/star.pac`](https://star-juniors.github.io/star.pac)
 
 {: .note }
-The PAC file sends `*.star.bnl.gov` and `*.sdcc.bnl.gov` to `127.0.0.1:1088` and everything else `DIRECT`. `chat.sdcc.bnl.gov` (Mattermost) stays `DIRECT`, because it does not load through the tunnel. The port must match the `-D 1088` of the tunnel.
+The PAC file sends `*.star.bnl.gov` to `127.0.0.1:1088` and everything else `DIRECT`. SDCC sites (`chat`, `docs`, `phonebook`) are reachable directly and do not go through the tunnel. The port must match the `-D 1088` of the tunnel.
 
 **Firefox:** Settings → Network Settings → Settings… → *Automatic proxy configuration URL* → paste the URL → Reload → OK ([Mozilla help](https://support.mozilla.org/kb/connection-settings-firefox)).
 
@@ -85,7 +85,7 @@ Then open <https://drupal.star.bnl.gov/STAR/>.
 | `Address already in use` | A tunnel is already open. |
 | `Permission denied (publickey)` | Your key is not registered at SDCC, see [SSH](/software/ssh/). |
 | Chrome ignores the proxy | Another Chrome with the same `--user-data-dir` is open. |
-| `chat.sdcc.bnl.gov` does not open while the tunnel runs | The browser still uses an old PAC file. Set the PAC URL above and reload it. |
+| `*.sdcc.bnl.gov` does not open while the tunnel runs | The browser still uses an old PAC file. Set the PAC URL above and reload it. |
 
 ## 2. Talks on Indico
 
